@@ -483,10 +483,13 @@ public class MeshBuilderUtil {
 			int startIndex,
 			int endIndex,
 			BiConsumer<Vector3, Matrix4> dynamicTransform) {
-		dynamicTransform(meshBuilder, startIndex, endIndex, (position, transformOut, normalTransformOut) -> {
-			dynamicTransform.accept(position, transformOut);
-			normalTransformOut.set(transformOut).inv().tra();
-		});
+		dynamicTransform(meshBuilder,
+				startIndex,
+				endIndex,
+				(position, transformOut, normalTransformOut) -> {
+					dynamicTransform.accept(position, transformOut);
+					normalTransformOut.set(transformOut).inv().tra();
+				});
 	}
 
 	public static void dynamicTransform(MeshBuilder meshBuilder,
