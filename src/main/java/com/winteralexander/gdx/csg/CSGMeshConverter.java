@@ -201,9 +201,9 @@ public class CSGMeshConverter {
 		int biNorOffset = biNorAttr == null ? -1 : biNorAttr.offset / 4;
 		int tanOffset = tanAttr == null ? -1 : tanAttr.offset / 4;
 
-		//noinspection RedundantCast
+		// noinspection RedundantCast
 		((Buffer)buffer).limit((mesh.getNumVertices() + vertices.size) * vertexSize);
-		//noinspection RedundantCast
+		// noinspection RedundantCast
 		((Buffer)idxBuffer).limit(mesh.getNumIndices() + faces.size * 3);
 
 		int vOffset = mesh.getNumVertices() * vertexSize;
@@ -211,13 +211,13 @@ public class CSGMeshConverter {
 		tmpVertexIndices.clear();
 		for(int i = 0; i < vertices.size; i++) {
 			MeshVertex vertex = vertices.get(i);
-			//noinspection RedundantCast
+			// noinspection RedundantCast
 			((Buffer)buffer).position(vOffset + i * vertexSize + posOffset);
 			buffer.put(vertex.getPosition().x);
 			buffer.put(vertex.getPosition().y);
 			buffer.put(vertex.getPosition().z);
 			if(norOffset != -1) {
-				//noinspection RedundantCast
+				// noinspection RedundantCast
 				((Buffer)buffer).position(vOffset + i * vertexSize + norOffset);
 				buffer.put(vertex.getNormal().x);
 				buffer.put(vertex.getNormal().y);
@@ -225,7 +225,7 @@ public class CSGMeshConverter {
 			}
 
 			if(biNorOffset != -1) {
-				//noinspection RedundantCast
+				// noinspection RedundantCast
 				((Buffer)buffer).position(vOffset + i * vertexSize + biNorOffset);
 				buffer.put(vertex.getBinormal().x);
 				buffer.put(vertex.getBinormal().y);
@@ -233,7 +233,7 @@ public class CSGMeshConverter {
 			}
 
 			if(tanOffset != -1) {
-				//noinspection RedundantCast
+				// noinspection RedundantCast
 				((Buffer)buffer).position(vOffset + i * vertexSize + tanOffset);
 				buffer.put(vertex.getTangent().x);
 				buffer.put(vertex.getTangent().y);
@@ -247,7 +247,7 @@ public class CSGMeshConverter {
 						|| attr.usage == VertexAttributes.Usage.Tangent)
 					continue;
 
-				//noinspection RedundantCast
+				// noinspection RedundantCast
 				((Buffer)buffer).position(vOffset + i * vertexSize + attr.offset / 4);
 				for(int k = 0; k < attr.getSizeInBytes() / 4; k++)
 					buffer.put(vertex.getOtherAttributes()[j++]);
@@ -260,7 +260,7 @@ public class CSGMeshConverter {
 
 		for(int i = 0; i < faces.size; i++) {
 			MeshFace face = faces.get(i);
-			//noinspection RedundantCast
+			// noinspection RedundantCast
 			((Buffer)idxBuffer).position(fOffset + i * 3);
 
 			int idx1 = tmpVertexIndices.get(face.getV1(), -1);
@@ -304,21 +304,21 @@ public class CSGMeshConverter {
 		int biNorOffset = biNorAttr == null ? -1 : biNorAttr.offset / 4;
 		int tanOffset = tanAttr == null ? -1 : tanAttr.offset / 4;
 
-		//noinspection RedundantCast
+		// noinspection RedundantCast
 		((Buffer)buffer).limit(vertices.size * vertexSize);
-		//noinspection RedundantCast
+		// noinspection RedundantCast
 		((Buffer)idxBuffer).limit(faces.size * 3);
 
 		tmpVertexIndices.clear();
 		for(int i = 0; i < vertices.size; i++) {
 			MeshVertex vertex = vertices.get(i);
-			//noinspection RedundantCast
+			// noinspection RedundantCast
 			((Buffer)buffer).position(i * vertexSize + posOffset);
 			buffer.put(vertex.getPosition().x);
 			buffer.put(vertex.getPosition().y);
 			buffer.put(vertex.getPosition().z);
 			if(norOffset != -1) {
-				//noinspection RedundantCast
+				// noinspection RedundantCast
 				((Buffer)buffer).position(i * vertexSize + norOffset);
 				buffer.put(vertex.getNormal().x);
 				buffer.put(vertex.getNormal().y);
@@ -326,7 +326,7 @@ public class CSGMeshConverter {
 			}
 
 			if(biNorOffset != -1) {
-				//noinspection RedundantCast
+				// noinspection RedundantCast
 				((Buffer)buffer).position(i * vertexSize + biNorOffset);
 				buffer.put(vertex.getBinormal().x);
 				buffer.put(vertex.getBinormal().y);
@@ -334,7 +334,7 @@ public class CSGMeshConverter {
 			}
 
 			if(tanOffset != -1) {
-				//noinspection RedundantCast
+				// noinspection RedundantCast
 				((Buffer)buffer).position(i * vertexSize + tanOffset);
 				buffer.put(vertex.getTangent().x);
 				buffer.put(vertex.getTangent().y);
@@ -348,7 +348,7 @@ public class CSGMeshConverter {
 						|| attr.usage == VertexAttributes.Usage.Tangent)
 					continue;
 
-				//noinspection RedundantCast
+				// noinspection RedundantCast
 				((Buffer)buffer).position(i * vertexSize + attr.offset / 4);
 				for(int k = 0; k < attr.getSizeInBytes() / 4; k++)
 					buffer.put(vertex.getOtherAttributes()[j++]);
@@ -359,7 +359,7 @@ public class CSGMeshConverter {
 
 		for(int i = 0; i < faces.size; i++) {
 			MeshFace face = faces.get(i);
-			//noinspection RedundantCast
+			// noinspection RedundantCast
 			((Buffer)idxBuffer).position(i * 3);
 
 			int idx1 = tmpVertexIndices.get(face.getV1(), -1);
@@ -503,21 +503,25 @@ public class CSGMeshConverter {
 		int biNorOffset = biNorAttr == null ? -1 : biNorAttr.offset / 4;
 		int tanOffset = tanAttr == null ? -1 : tanAttr.offset / 4;
 
-		out.getPosition().set(buffer.get(index * vertexSize + posOffset),
-				buffer.get(index * vertexSize + posOffset + 1),
-				buffer.get(index * vertexSize + posOffset + 2));
+		out.getPosition()
+				.set(buffer.get(index * vertexSize + posOffset),
+						buffer.get(index * vertexSize + posOffset + 1),
+						buffer.get(index * vertexSize + posOffset + 2));
 		if(norOffset != -1)
-			out.getNormal().set(buffer.get(index * vertexSize + norOffset),
-					buffer.get(index * vertexSize + norOffset + 1),
-					buffer.get(index * vertexSize + norOffset + 2));
+			out.getNormal()
+					.set(buffer.get(index * vertexSize + norOffset),
+							buffer.get(index * vertexSize + norOffset + 1),
+							buffer.get(index * vertexSize + norOffset + 2));
 		if(biNorOffset != -1)
-			out.getBinormal().set(buffer.get(index * vertexSize + biNorOffset),
-					buffer.get(index * vertexSize + biNorOffset + 1),
-					buffer.get(index * vertexSize + biNorOffset + 2));
+			out.getBinormal()
+					.set(buffer.get(index * vertexSize + biNorOffset),
+							buffer.get(index * vertexSize + biNorOffset + 1),
+							buffer.get(index * vertexSize + biNorOffset + 2));
 		if(tanOffset != -1)
-			out.getTangent().set(buffer.get(index * vertexSize + tanOffset),
-					buffer.get(index * vertexSize + tanOffset + 1),
-					buffer.get(index * vertexSize + tanOffset + 2));
+			out.getTangent()
+					.set(buffer.get(index * vertexSize + tanOffset),
+							buffer.get(index * vertexSize + tanOffset + 1),
+							buffer.get(index * vertexSize + tanOffset + 2));
 
 		int j = 0;
 		for(VertexAttribute attr : mesh.getVertexAttributes()) {
@@ -528,8 +532,8 @@ public class CSGMeshConverter {
 				continue;
 
 			for(int k = 0; k < attr.getSizeInBytes() / 4; k++)
-				out.getOtherAttributes()[j++] = buffer.get(index * vertexSize + attr.offset / 4
-						+ k);
+				out.getOtherAttributes()[j++] = buffer.get(
+						index * vertexSize + attr.offset / 4 + k);
 		}
 	}
 

@@ -35,7 +35,8 @@ public class ConversionTest {
 	public void testSingleVertexFromToBuilder() {
 		ModelBuilder builder = new ModelBuilder();
 		builder.begin();
-		MeshBuilder partBuilder = (MeshBuilder)builder.part("meshPart",
+		MeshBuilder partBuilder = (MeshBuilder)builder.part(
+				"meshPart",
 				GL20.GL_TRIANGLES,
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal,
 				new Material());
@@ -56,7 +57,8 @@ public class ConversionTest {
 	public void inplaceSubtraction() {
 		ModelBuilder builder = new ModelBuilder();
 		builder.begin();
-		MeshBuilder partBuilder = (MeshBuilder)builder.part("meshPart",
+		MeshBuilder partBuilder = (MeshBuilder)builder.part(
+				"meshPart",
 				GL20.GL_TRIANGLES,
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal,
 				new Material());
@@ -112,7 +114,8 @@ public class ConversionTest {
 	public void testConvertManyAttributes() {
 		ModelBuilder builder = new ModelBuilder();
 		builder.begin();
-		MeshBuilder partBuilder = (MeshBuilder)builder.part("meshPart",
+		MeshBuilder partBuilder = (MeshBuilder)builder.part(
+				"meshPart",
 				GL20.GL_TRIANGLES,
 				new VertexAttributes(new VertexAttribute(VertexAttributes.Usage.Position,
 											 3,

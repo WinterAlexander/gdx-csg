@@ -191,7 +191,7 @@ public class CSGUtil {
 		for(int i = 0; i < minuend.meshes.size; i++) {
 			Mesh oldMesh = minuend.meshes.get(i);
 			Mesh newMesh = subtraction(CSGMesh.fromMesh(minuend.meshes.get(i)), subtrahend, config)
-								   .toMesh();
+					.toMesh();
 			minuend.meshes.set(i, newMesh);
 			for(MeshPart part : minuend.meshParts) {
 				if(part.mesh == oldMesh) {
@@ -266,7 +266,7 @@ public class CSGUtil {
 		for(int i = 0; i < first.meshes.size; i++) {
 			Mesh oldMesh = first.meshes.get(i);
 			Mesh newMesh = intersection(CSGMesh.fromMesh(first.meshes.get(i)), second, config)
-								   .toMesh();
+					.toMesh();
 			first.meshes.set(i, newMesh);
 			for(MeshPart part : first.meshParts) {
 				if(part.mesh == oldMesh) {

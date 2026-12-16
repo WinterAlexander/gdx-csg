@@ -55,9 +55,8 @@ public class MeshBuilderUtil {
 		int norOffset = ReflectionUtil.get(meshBuilder, "norOffset");
 		int biNorOffset = ReflectionUtil.get(meshBuilder, "biNorOffset");
 		int tangentOffset = ReflectionUtil.get(meshBuilder, "tangentOffset");
-		int uvOffset = meshBuilder.getAttributes().getOffset(
-				VertexAttributes.Usage.TextureCoordinates,
-				-1);
+		int uvOffset = meshBuilder.getAttributes()
+				.getOffset(VertexAttributes.Usage.TextureCoordinates, -1);
 		FloatArray vertices = ReflectionUtil.get(meshBuilder, "vertices");
 
 		int offset = index * meshBuilder.getFloatsPerVertex() + posOffset;
@@ -120,9 +119,8 @@ public class MeshBuilderUtil {
 		int norOffset = ReflectionUtil.get(meshBuilder, "norOffset");
 		int biNorOffset = ReflectionUtil.get(meshBuilder, "biNorOffset");
 		int tangentOffset = ReflectionUtil.get(meshBuilder, "tangentOffset");
-		int uvOffset = meshBuilder.getAttributes().getOffset(
-				VertexAttributes.Usage.TextureCoordinates,
-				-1);
+		int uvOffset = meshBuilder.getAttributes()
+				.getOffset(VertexAttributes.Usage.TextureCoordinates, -1);
 		FloatArray vertices = ReflectionUtil.get(meshBuilder, "vertices");
 
 		if(position != null) {
@@ -175,19 +173,23 @@ public class MeshBuilderUtil {
 							   p3.y - p1.y,
 							   p3.z - p1.z))
 				< 0f;
-		short corner00 = builder.vertex(p1,
+		short corner00 = builder.vertex(
+				p1,
 				normal,
 				Color.WHITE,
 				tmpVec2.set(region.getU(), region.getV2()));
-		short corner10 = builder.vertex(p2,
+		short corner10 = builder.vertex(
+				p2,
 				normal,
 				Color.WHITE,
 				tmpVec2.set(region.getU2(), region.getV2()));
-		short corner11 = builder.vertex(p3,
+		short corner11 = builder.vertex(
+				p3,
 				normal,
 				Color.WHITE,
 				tmpVec2.set(region.getU2(), region.getV()));
-		short corner01 = builder.vertex(p4,
+		short corner01 = builder.vertex(
+				p4,
 				normal,
 				Color.WHITE,
 				tmpVec2.set(region.getU(), region.getV()));
@@ -557,9 +559,8 @@ public class MeshBuilderUtil {
 		int norOffset = ReflectionUtil.get(meshBuilder, "norOffset");
 		int biNorOffset = ReflectionUtil.get(meshBuilder, "biNorOffset");
 		int tangentOffset = ReflectionUtil.get(meshBuilder, "tangentOffset");
-		int uvOffset = meshBuilder.getAttributes().getOffset(
-				VertexAttributes.Usage.TextureCoordinates,
-				-1);
+		int uvOffset = meshBuilder.getAttributes()
+				.getOffset(VertexAttributes.Usage.TextureCoordinates, -1);
 		FloatArray vertices = ReflectionUtil.get(meshBuilder, "vertices");
 		ShortArray indices = ReflectionUtil.get(meshBuilder, "indices");
 
@@ -825,8 +826,8 @@ public class MeshBuilderUtil {
 			float v) {
 		FloatArray buffer = ReflectionUtil.get(meshBuilder, "vertices");
 		int uvOffset = meshBuilder.getAttributes()
-							   .findByUsage(VertexAttributes.Usage.TextureCoordinates)
-							   .offset;
+				.findByUsage(VertexAttributes.Usage.TextureCoordinates)
+				.offset;
 
 		for(int i = startIndex; i < endIndex; i++) {
 			int pos = i * meshBuilder.getFloatsPerVertex() + uvOffset / 4;
@@ -910,8 +911,8 @@ public class MeshBuilderUtil {
 			float v2) {
 		FloatArray buffer = ReflectionUtil.get(meshBuilder, "vertices");
 		int uvOffset = meshBuilder.getAttributes()
-							   .findByUsage(VertexAttributes.Usage.TextureCoordinates)
-							   .offset;
+				.findByUsage(VertexAttributes.Usage.TextureCoordinates)
+				.offset;
 
 		for(int i = startIndex; i < endIndex; i++) {
 			int pos = i * meshBuilder.getFloatsPerVertex() + uvOffset / 4;
@@ -925,8 +926,8 @@ public class MeshBuilderUtil {
 			int endIndex) {
 		FloatArray buffer = ReflectionUtil.get(meshBuilder, "vertices");
 		int uvOffset = meshBuilder.getAttributes()
-							   .findByUsage(VertexAttributes.Usage.TextureCoordinates)
-							   .offset;
+				.findByUsage(VertexAttributes.Usage.TextureCoordinates)
+				.offset;
 
 		for(int i = startIndex; i < endIndex; i++) {
 			int pos = i * meshBuilder.getFloatsPerVertex() + uvOffset / 4;
@@ -985,8 +986,8 @@ public class MeshBuilderUtil {
 			Predicate<Vector3> predicate) {
 		FloatArray buffer = ReflectionUtil.get(meshBuilder, "vertices");
 		int norOffset = meshBuilder.getAttributes()
-								.findByUsage(VertexAttributes.Usage.Normal)
-								.offset;
+				.findByUsage(VertexAttributes.Usage.Normal)
+				.offset;
 		Vector3 normal = new Vector3();
 
 		for(int i = startIndex; i < meshBuilder.getNumVertices(); i++) {
@@ -1014,7 +1015,8 @@ public class MeshBuilderUtil {
 			long attributes,
 			TextureRegion sideRegion,
 			TextureRegion topRegion) {
-		Model cylinder = builder.createCylinder(width,
+		Model cylinder = builder.createCylinder(
+				width,
 				height,
 				depth,
 				divisions,
@@ -1161,7 +1163,8 @@ public class MeshBuilderUtil {
 				float UV1 = (corner.x() + 1f) / 2f;
 				float UV2 = (corner.y() + 1f) / 2f;
 				boolean firstIsY = perp1.y != 0f;
-				corners[i] = builder.vertex(position,
+				corners[i] = builder.vertex(
+						position,
 						face.asVector(),
 						Color.WHITE,
 						new Vector2(firstIsY ? UV2 : UV1, firstIsY ? UV1 : UV2));
@@ -1201,8 +1204,8 @@ public class MeshBuilderUtil {
 		int posOffset = ReflectionUtil.get(meshBuilder, "posOffset");
 		int norOffset = ReflectionUtil.get(meshBuilder, "norOffset");
 		int uvOffset = meshBuilder.getAttributes()
-							   .findByUsage(VertexAttributes.Usage.TextureCoordinates)
-							   .offset
+				.findByUsage(VertexAttributes.Usage.TextureCoordinates)
+				.offset
 				/ 4;
 		FloatArray vertices = ReflectionUtil.get(meshBuilder, "vertices");
 

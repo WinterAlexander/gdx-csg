@@ -30,7 +30,8 @@ public class CSGMeshWithBuilderTest {
 	public void testBuildWrench() {
 		ModelBuilder builder = new ModelBuilder();
 		builder.begin();
-		MeshBuilder partBuilder = (MeshBuilder)builder.part("wrench",
+		MeshBuilder partBuilder = (MeshBuilder)builder.part(
+				"wrench",
 				GL20.GL_TRIANGLES,
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 						| VertexAttributes.Usage.Tangent,
@@ -43,15 +44,19 @@ public class CSGMeshWithBuilderTest {
 		int idxStart = partBuilder.getNumVertices();
 		CylinderShapeBuilder.build(partBuilder, 0.075f, 0.02f, 0.075f, 10);
 
-		CSGMesh substrahend = CSGMesh.fromBuilder(partBuilder,
+		CSGMesh substrahend = CSGMesh.fromBuilder(
+				partBuilder,
 				CollectionUtil.arrayFromRange(idxStart, partBuilder.getNumVertices()));
 		substrahend.getVertices().forEach(v -> v.getPosition().add(-0.05f, 0f, -0.5f));
 
-		CSGMesh result = CSGUtil.subtraction(csgMesh, substrahend, new CSGConfiguration() {
-			{
-				tolerance = 1e-5f;
-			}
-		});
+		CSGMesh result = CSGUtil.subtraction(
+				csgMesh,
+				substrahend,
+				new CSGConfiguration() {
+					{
+						tolerance = 1e-5f;
+					}
+				});
 		result.toBuilder(partBuilder,
 				CollectionUtil.arrayFromRange(0, partBuilder.getNumVertices()));
 		// test is to ensure this doesn't crash
@@ -62,7 +67,8 @@ public class CSGMeshWithBuilderTest {
 	public void testBuildWrench2() {
 		ModelBuilder builder = new ModelBuilder();
 		builder.begin();
-		MeshBuilder partBuilder = (MeshBuilder)builder.part("wrench",
+		MeshBuilder partBuilder = (MeshBuilder)builder.part(
+				"wrench",
 				GL20.GL_TRIANGLES,
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 						| VertexAttributes.Usage.Tangent,
@@ -75,7 +81,8 @@ public class CSGMeshWithBuilderTest {
 		int idxStart = partBuilder.getNumVertices();
 		CylinderShapeBuilder.build(partBuilder, 7.5f, 2f, 7.5f, 10);
 
-		CSGMesh substrahend = CSGMesh.fromBuilder(partBuilder,
+		CSGMesh substrahend = CSGMesh.fromBuilder(
+				partBuilder,
 				CollectionUtil.arrayFromRange(idxStart, partBuilder.getNumVertices()));
 		substrahend.getVertices().forEach(v -> v.getPosition().add(-5f, 0f, -50f));
 
@@ -90,7 +97,8 @@ public class CSGMeshWithBuilderTest {
 	public void testBuildWrenchTwoInARow() {
 		ModelBuilder builder = new ModelBuilder();
 		builder.begin();
-		MeshBuilder partBuilder = (MeshBuilder)builder.part("wrench",
+		MeshBuilder partBuilder = (MeshBuilder)builder.part(
+				"wrench",
 				GL20.GL_TRIANGLES,
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 						| VertexAttributes.Usage.Tangent,
@@ -102,36 +110,45 @@ public class CSGMeshWithBuilderTest {
 		int idxStart = partBuilder.getNumVertices();
 		CylinderShapeBuilder.build(partBuilder, 0.12f, 0.025f, 0.12f, 10);
 
-		CSGMesh substrahend = CSGMesh.fromBuilder(partBuilder,
+		CSGMesh substrahend = CSGMesh.fromBuilder(
+				partBuilder,
 				CollectionUtil.arrayFromRange(idxStart, partBuilder.getNumVertices()));
 		substrahend.getVertices().forEach(v -> v.getPosition().add(0f, 0f, -0.03f));
 
-		CSGMesh result = CSGUtil.subtraction(csgMesh, substrahend, new CSGConfiguration() {
-			{
-				tolerance = 1e-5f;
-			}
-		});
+		CSGMesh result = CSGUtil.subtraction(
+				csgMesh,
+				substrahend,
+				new CSGConfiguration() {
+					{
+						tolerance = 1e-5f;
+					}
+				});
 		result.toBuilder(partBuilder,
 				CollectionUtil.arrayFromRange(0, partBuilder.getNumVertices()));
 
 		int startSecond = partBuilder.getNumVertices();
 		CylinderShapeBuilder.build(partBuilder, 0.15f, 0.02f, 0.15f, 10);
-		csgMesh = CSGMesh.fromBuilder(partBuilder,
+		csgMesh = CSGMesh.fromBuilder(
+				partBuilder,
 				CollectionUtil.arrayFromRange(startSecond, partBuilder.getNumVertices()));
 		csgMesh.getVertices().forEach(v -> v.getPosition().add(0f, 0f, -0.5f));
 
 		int startSecond2 = partBuilder.getNumVertices();
 		CylinderShapeBuilder.build(partBuilder, 0.075f, 0.02f, 0.075f, 10);
 
-		substrahend = CSGMesh.fromBuilder(partBuilder,
+		substrahend = CSGMesh.fromBuilder(
+				partBuilder,
 				CollectionUtil.arrayFromRange(startSecond2, partBuilder.getNumVertices()));
 		substrahend.getVertices().forEach(v -> v.getPosition().add(-0.05f, 0f, -0.5f));
 
-		result = CSGUtil.subtraction(csgMesh, substrahend, new CSGConfiguration() {
-			{
-				tolerance = 1e-5f;
-			}
-		});
+		result = CSGUtil.subtraction(
+				csgMesh,
+				substrahend,
+				new CSGConfiguration() {
+					{
+						tolerance = 1e-5f;
+					}
+				});
 		result.toBuilder(partBuilder,
 				CollectionUtil.arrayFromRange(startSecond, partBuilder.getNumVertices()));
 		// test is to ensure this doesn't crash
@@ -142,7 +159,8 @@ public class CSGMeshWithBuilderTest {
 	public void testCutHouse() {
 		ModelBuilder builder = new ModelBuilder();
 		builder.begin();
-		MeshBuilder partBuilder = (MeshBuilder)builder.part("house",
+		MeshBuilder partBuilder = (MeshBuilder)builder.part(
+				"house",
 				GL20.GL_TRIANGLES,
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 						| VertexAttributes.Usage.Tangent
@@ -235,7 +253,8 @@ public class CSGMeshWithBuilderTest {
 				partBuilder.getNumVertices(),
 				matTmp1.idt().translate(0.3f, 1.3f, -0.3f));
 
-		CSGMesh base = CSGMesh.fromBuilder(partBuilder,
+		CSGMesh base = CSGMesh.fromBuilder(
+				partBuilder,
 				CollectionUtil.arrayFromRange(startIdx, partBuilder.getNumVertices()));
 
 		int doorStartIdx = partBuilder.getNumVertices();
@@ -298,7 +317,8 @@ public class CSGMeshWithBuilderTest {
 				window2EndIdx,
 				matTmp1.idt().translate(-0.325f, DOOR_HEIGHT, BOTTOM_WIDTH / 2f));
 
-		CSGMesh subtrahend = CSGMesh.fromBuilder(partBuilder,
+		CSGMesh subtrahend = CSGMesh.fromBuilder(
+				partBuilder,
 				CollectionUtil.arrayFromRange(doorStartIdx, partBuilder.getNumVertices()));
 
 		CSGUtil.subtraction(base,
@@ -315,20 +335,25 @@ public class CSGMeshWithBuilderTest {
 		MeshBuilderUtil.transform(partBuilder, matTmp1.idt().translate(0f, 0.2f, -0.7f));
 
 		int houseEnd = partBuilder.getNumVertices();
-		CSGMesh house = CSGMesh.fromBuilder(partBuilder,
+		CSGMesh house = CSGMesh.fromBuilder(
+				partBuilder,
 				CollectionUtil.arrayFromRange(0, houseEnd));
 
 		BoxShapeBuilder.build(partBuilder, 1f, 1f, 1f);
 		MeshBuilderUtil.transform(partBuilder, matTmp1.idt().translate(0f, 0f, -1f));
 
-		CSGMesh cube = CSGMesh.fromBuilder(partBuilder,
+		CSGMesh cube = CSGMesh.fromBuilder(
+				partBuilder,
 				CollectionUtil.arrayFromRange(houseEnd, partBuilder.getNumVertices()));
 
-		CSGMesh result = CSGUtil.subtraction(house, cube, new CSGConfiguration() {
-			{
-				insideTestDirection.set(1f, 0f, 0f);
-			}
-		});
+		CSGMesh result = CSGUtil.subtraction(
+				house,
+				cube,
+				new CSGConfiguration() {
+					{
+						insideTestDirection.set(1f, 0f, 0f);
+					}
+				});
 		// CSGMeshViewer.start(result);
 
 		result.toBuilder(partBuilder,

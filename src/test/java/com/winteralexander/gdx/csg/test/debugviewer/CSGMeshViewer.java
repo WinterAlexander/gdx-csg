@@ -53,8 +53,10 @@ public class CSGMeshViewer implements ApplicationListener {
 	private PerspectiveCamera cam;
 	private ShapeRenderer debugRenderer;
 
-	private final Vector3 tmpVec = new Vector3(), tmpVec2 = new Vector3(), tmpVec3 = new Vector3(),
-						  tmpVec4 = new Vector3();
+	private final Vector3 tmpVec = new Vector3(),
+			tmpVec2 = new Vector3(),
+			tmpVec3 = new Vector3(),
+			tmpVec4 = new Vector3();
 
 	public CSGMeshViewer(CSGMesh[] meshes, Ray[] rays, Triangle[] triangles) {
 		this.meshes.addAll(meshes);

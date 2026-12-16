@@ -217,7 +217,8 @@ public class TriangleViewer implements ApplicationListener {
 	public void render() {
 
 		try {
-			intersection = intersectTriangleTriangle(triangles.get(0),
+			intersection = intersectTriangleTriangle(
+					triangles.get(0),
 					triangles.get(1),
 					1e-5f,
 					intersectionSegment);
