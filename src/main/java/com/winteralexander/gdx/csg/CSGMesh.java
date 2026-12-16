@@ -103,7 +103,8 @@ public class CSGMesh implements Serializable {
 	}
 
 	private void splitIfNeeded(int index, MeshFace face, MeshFace otherFace) {
-		TriangleIntersectionResult result = intersectTriangleTriangle(face.getTriangle(),
+		TriangleIntersectionResult result = intersectTriangleTriangle(
+				face.getTriangle(),
 				otherFace.getTriangle(),
 				config.tolerance,
 				intersectSegment);
@@ -378,8 +379,8 @@ public class CSGMesh implements Serializable {
 
 		for(MeshVertex addedVertex : tmpNewVertices.keySet()) {
 			if(!tmpNewVertices.get(addedVertex)
-							.getNormal()
-							.epsilonEquals(face.getNormal(), config.tolerance))
+					.getNormal()
+					.epsilonEquals(face.getNormal(), config.tolerance))
 				continue;
 
 			if(addedVertex.getPosition().epsilonEquals(tmpV1, config.tolerance))
@@ -496,13 +497,15 @@ public class CSGMesh implements Serializable {
 			if(!intersectTriangleRay(face.getTriangle(), tmpRay, config.tolerance, tmpSegment))
 				continue;
 
-			float t = tmpRay.direction.dot(tmpSegment.a.x - tmpRay.origin.x,
+			float t = tmpRay.direction.dot(
+					tmpSegment.a.x - tmpRay.origin.x,
 					tmpSegment.a.y - tmpRay.origin.y,
 					tmpSegment.a.z - tmpRay.origin.z);
 			float d = tmpRay.direction.dot(face.getNormal());
 
 			if(Math.abs(d) <= config.tolerance) {
-				float t2 = tmpRay.direction.dot(tmpSegment.b.x - tmpRay.origin.x,
+				float t2 = tmpRay.direction.dot(
+						tmpSegment.b.x - tmpRay.origin.x,
 						tmpSegment.b.y - tmpRay.origin.y,
 						tmpSegment.b.z - tmpRay.origin.z);
 
@@ -581,7 +584,8 @@ public class CSGMesh implements Serializable {
 		int attrCount = readUnsignedByte(stream);
 		VertexAttribute[] attrs = new VertexAttribute[attrCount];
 		for(int i = 0; i < attrCount; i++) {
-			attrs[i] = new VertexAttribute(readInt(stream),
+			attrs[i] = new VertexAttribute(
+					readInt(stream),
 					readInt(stream),
 					readInt(stream),
 					readBoolean(stream),

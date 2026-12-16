@@ -30,25 +30,29 @@ public class SerializationTest {
 
 		mesh.setAttributes(new VertexAttributes(VertexAttribute.Position()));
 
-		mesh.getVertices().add(new MeshVertex(new Vector3(0f, 0f, 0f),
-				new Vector3(0f, 1f, 0f),
-				new Vector3(),
-				new Vector3(1f, 0f, 0f),
-				new float[0]));
-		mesh.getVertices().add(new MeshVertex(new Vector3(1f, 0f, 0f),
-				new Vector3(0f, 1f, 0f),
-				new Vector3(),
-				new Vector3(1f, 0f, 0f),
-				new float[0]));
-		mesh.getVertices().add(new MeshVertex(new Vector3(0f, 0f, 1f),
-				new Vector3(0f, 1f, 0f),
-				new Vector3(),
-				new Vector3(1f, 0f, 0f),
-				new float[0]));
+		mesh.getVertices()
+				.add(new MeshVertex(new Vector3(0f, 0f, 0f),
+						new Vector3(0f, 1f, 0f),
+						new Vector3(),
+						new Vector3(1f, 0f, 0f),
+						new float[0]));
+		mesh.getVertices()
+				.add(new MeshVertex(new Vector3(1f, 0f, 0f),
+						new Vector3(0f, 1f, 0f),
+						new Vector3(),
+						new Vector3(1f, 0f, 0f),
+						new float[0]));
+		mesh.getVertices()
+				.add(new MeshVertex(new Vector3(0f, 0f, 1f),
+						new Vector3(0f, 1f, 0f),
+						new Vector3(),
+						new Vector3(1f, 0f, 0f),
+						new float[0]));
 
-		mesh.getFaces().add(new MeshFace(mesh.getVertices().get(0),
-				mesh.getVertices().get(1),
-				mesh.getVertices().get(2)));
+		mesh.getFaces()
+				.add(new MeshFace(mesh.getVertices().get(0),
+						mesh.getVertices().get(1),
+						mesh.getVertices().get(2)));
 
 		ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 

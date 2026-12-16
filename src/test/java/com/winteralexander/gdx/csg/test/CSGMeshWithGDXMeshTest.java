@@ -65,8 +65,8 @@ public class CSGMeshWithGDXMeshTest {
 
 		LwjglNativesLoader.load();
 		Class<LwjglGraphics> gfx = LwjglGraphics.class;
-		Constructor<LwjglGraphics>
-				cons = gfx.getDeclaredConstructor(LwjglApplicationConfiguration.class);
+		Constructor<LwjglGraphics> cons = gfx.getDeclaredConstructor(
+				LwjglApplicationConfiguration.class);
 		cons.setAccessible(true);
 		LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
 		config.undecorated = true;
@@ -112,12 +112,14 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void ensureNotDupVertices() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-		Model second = builder.createSphere(1f,
+		Model second = builder.createSphere(
+				1f,
 				1f,
 				1f,
 				10,
@@ -127,9 +129,9 @@ public class CSGMeshWithGDXMeshTest {
 		Mesh mesh = box.meshes.get(0);
 		Mesh other = second.meshes.get(0);
 		other.transform(new Matrix4()
-						.setToRotation(new Vector3(0f, 1f, 0f), 0f)
-						//.scale(1.1f, 1f, 0.8f)
-						.translate(0f, 0.8f, 0f));
+				.setToRotation(new Vector3(0f, 1f, 0f), 0f)
+				//.scale(1.1f, 1f, 0.8f)
+				.translate(0f, 0.8f, 0f));
 		CSGMesh csg = CSGMesh.fromMesh(mesh);
 		CSGMesh otherCsg = CSGMesh.fromMesh(other);
 
@@ -166,12 +168,14 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testCubeCubeSubtraction() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-		Model cube = builder.createBox(1f,
+		Model cube = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
@@ -188,12 +192,14 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testCubeSubtractionCoplanar() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-		Model cube = builder.createBox(1f,
+		Model cube = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
@@ -271,56 +277,62 @@ public class CSGMeshWithGDXMeshTest {
 		float STOP_WIDTH = 1.5f;
 		ModelBuilder builder = new ModelBuilder();
 
-		Model flat = builder.createBox(TILE_SIZE,
+		Model flat = builder.createBox(
+				TILE_SIZE,
 				TILE_SIZE,
 				TILE_SIZE,
 				new Material(),
 				DEFAULT_ATTRIBUTES);
-		flat.meshes.get(0).transform(tmpMat4.idt().translate(TILE_SIZE / 2f,
-				-TILE_SIZE / 2f,
-				TILE_SIZE / 2f));
+		flat.meshes.get(0)
+				.transform(tmpMat4.idt().translate(TILE_SIZE / 2f,
+						-TILE_SIZE / 2f,
+						TILE_SIZE / 2f));
 
 		defaultTop = CSGMesh.fromMesh(flat.meshes.get(0));
 
-		Model pathBox = builder.createBox(TILE_SIZE,
+		Model pathBox = builder.createBox(
+				TILE_SIZE,
 				PATH_DEPTH * 2f,
 				PATH_WIDTH,
 				new Material(),
 				DEFAULT_ATTRIBUTES);
 
-		pathBox.meshes.get(0).transform(tmpMat4.idt().translate(TILE_SIZE - PATH_WIDTH / 2f,
-				0f,
-				TILE_SIZE / 2f));
+		pathBox.meshes.get(0)
+				.transform(tmpMat4.idt().translate(TILE_SIZE - PATH_WIDTH / 2f,
+						0f,
+						TILE_SIZE / 2f));
 		rightPath = CSGMesh.fromMesh(pathBox.meshes.get(0));
 
 		pathBox.meshes.get(0).transform(tmpMat4.idt().translate(PATH_WIDTH - TILE_SIZE, 0f, 0f));
 		leftPath = CSGMesh.fromMesh(pathBox.meshes.get(0));
 
 		pathBox.dispose();
-		pathBox = builder.createBox(PATH_WIDTH,
+		pathBox = builder.createBox(
+				PATH_WIDTH,
 				PATH_DEPTH * 2f,
 				TILE_SIZE,
 				new Material(),
 				DEFAULT_ATTRIBUTES);
 
-		pathBox.meshes.get(0).transform(tmpMat4.idt().translate(TILE_SIZE / 2f,
-				0f,
-				TILE_SIZE - PATH_WIDTH / 2f));
+		pathBox.meshes.get(0)
+				.transform(tmpMat4.idt().translate(TILE_SIZE / 2f,
+						0f,
+						TILE_SIZE - PATH_WIDTH / 2f));
 		frontPath = CSGMesh.fromMesh(pathBox.meshes.get(0));
 
 		pathBox.meshes.get(0).transform(tmpMat4.idt().translate(0f, 0f, PATH_WIDTH - TILE_SIZE));
 		backPath = CSGMesh.fromMesh(pathBox.meshes.get(0));
 		pathBox.dispose();
 
-		pathBox = builder.createCylinder(STOP_WIDTH,
+		pathBox = builder.createCylinder(
+				STOP_WIDTH,
 				PATH_DEPTH * 2f,
 				STOP_WIDTH,
 				10,
 				new Material(),
 				DEFAULT_ATTRIBUTES);
-		pathBox.meshes.get(0).transform(tmpMat4.idt().translate(TILE_SIZE / 2f,
-				0f,
-				TILE_SIZE / 2f));
+		pathBox.meshes.get(0)
+				.transform(tmpMat4.idt().translate(TILE_SIZE / 2f, 0f, TILE_SIZE / 2f));
 
 		stopPath = CSGMesh.fromMesh(pathBox.meshes.get(0));
 		pathBox.dispose();
@@ -347,11 +359,8 @@ public class CSGMeshWithGDXMeshTest {
 		CSGMeshViewer.start(current);
 		initGL();
 		flat.meshes.set(0, current.toMesh());
-		flat.meshParts.get(0).set("id",
-				flat.meshes.get(0),
-				0,
-				flat.meshes.get(0).getNumIndices(),
-				GL_TRIANGLES);
+		flat.meshParts.get(0)
+				.set("id", flat.meshes.get(0), 0, flat.meshes.get(0).getNumIndices(), GL_TRIANGLES);
 		flat.meshParts.get(0).update();
 		ModelViewer.start(flat);
 	}
@@ -359,12 +368,14 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testCubeSphereSubtraction() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-		Model sphere = builder.createSphere(1f,
+		Model sphere = builder.createSphere(
+				1f,
 				1f,
 				1f,
 				40,
@@ -373,8 +384,8 @@ public class CSGMeshWithGDXMeshTest {
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
 		Mesh sphereMesh = sphere.meshes.get(0);
 		sphereMesh.transform(new Matrix4()
-						.setToRotation(new Vector3(0f, 1f, 0f), 0f)
-						.translate(0.3f, 0.3f, 0.3f));
+				.setToRotation(new Vector3(0f, 1f, 0f), 0f)
+				.translate(0.3f, 0.3f, 0.3f));
 
 		CSGUtil.subtraction(box, sphereMesh);
 
@@ -385,12 +396,14 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testCubeCylinderSubtraction() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-		Model second = builder.createCylinder(0.8f,
+		Model second = builder.createCylinder(
+				0.8f,
 				1f,
 				0.8f,
 				25,
@@ -417,12 +430,14 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testCubePrismSubtraction() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-		Model second = builder.createBox(1f,
+		Model second = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
@@ -430,9 +445,9 @@ public class CSGMeshWithGDXMeshTest {
 		Mesh mesh = box.meshes.get(0);
 		Mesh other = second.meshes.get(0);
 		other.transform(new Matrix4()
-						.setToRotation(new Vector3(0f, 1f, 0f), 0f)
-						.scale(1.1f, 1f, 0.8f)
-						.translate(0f, 0.95f, 0f));
+				.setToRotation(new Vector3(0f, 1f, 0f), 0f)
+				.scale(1.1f, 1f, 0.8f)
+				.translate(0f, 0.95f, 0f));
 		CSGMesh csg = CSGMesh.fromMesh(mesh);
 		CSGMesh otherCsg = CSGMesh.fromMesh(other);
 
@@ -459,11 +474,8 @@ public class CSGMeshWithGDXMeshTest {
 		Mesh secondNewMesh = otherCsg.toMesh();
 
 		second.meshes.set(0, secondNewMesh);
-		second.meshParts.get(0).set("box",
-				secondNewMesh,
-				0,
-				secondNewMesh.getNumIndices(),
-				GL_TRIANGLES);
+		second.meshParts.get(0)
+				.set("box", secondNewMesh, 0, secondNewMesh.getNumIndices(), GL_TRIANGLES);
 		second.meshParts.get(0).update();
 
 		ModelViewer.start(box, second);
@@ -472,12 +484,14 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testCubeSphereIntersection() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-		Model sphere = builder.createSphere(1f,
+		Model sphere = builder.createSphere(
+				1f,
 				1f,
 				1f,
 				40,
@@ -486,8 +500,8 @@ public class CSGMeshWithGDXMeshTest {
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
 		Mesh sphereMesh = sphere.meshes.get(0);
 		sphereMesh.transform(new Matrix4()
-						.setToRotation(new Vector3(0f, 1f, 0f), 0f)
-						.translate(0.3f, 0.3f, 0.3f));
+				.setToRotation(new Vector3(0f, 1f, 0f), 0f)
+				.translate(0.3f, 0.3f, 0.3f));
 
 		CSGUtil.intersection(box, sphereMesh);
 
@@ -497,12 +511,14 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testCubeSphereUnion() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-		Model sphere = builder.createSphere(1f,
+		Model sphere = builder.createSphere(
+				1f,
 				1f,
 				1f,
 				40,
@@ -511,8 +527,8 @@ public class CSGMeshWithGDXMeshTest {
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
 		Mesh sphereMesh = sphere.meshes.get(0);
 		sphereMesh.transform(new Matrix4()
-						.setToRotation(new Vector3(0f, 1f, 0f), 0f)
-						.translate(0.3f, 0.3f, 0.3f));
+				.setToRotation(new Vector3(0f, 1f, 0f), 0f)
+				.translate(0.3f, 0.3f, 0.3f));
 
 		CSGUtil.union(box, sphereMesh);
 
@@ -523,12 +539,14 @@ public class CSGMeshWithGDXMeshTest {
 	public void testSameUnion() {
 
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
-		Model second = builder.createBox(1f,
+		Model second = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
@@ -565,7 +583,8 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testCylinderUnions() throws Exception {
 		ModelBuilder builder = new ModelBuilder();
-		Model cylinder = builder.createCylinder(0.5f,
+		Model cylinder = builder.createCylinder(
+				0.5f,
 				2f,
 				0.5f,
 				10,
@@ -605,11 +624,12 @@ public class CSGMeshWithGDXMeshTest {
 
 		initGL();
 		cylinder.meshes.set(0, cylinders.toMesh());
-		cylinder.meshParts.get(0).set("box",
-				cylinder.meshes.get(0),
-				0,
-				cylinder.meshes.get(0).getNumIndices(),
-				GL_TRIANGLES);
+		cylinder.meshParts.get(0)
+				.set("box",
+						cylinder.meshes.get(0),
+						0,
+						cylinder.meshes.get(0).getNumIndices(),
+						GL_TRIANGLES);
 		cylinder.meshParts.get(0).update();
 
 		ModelViewer.start(cylinder);
@@ -618,7 +638,8 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testClassicExample() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
@@ -628,15 +649,18 @@ public class CSGMeshWithGDXMeshTest {
 		for(Mesh mesh : box.meshes) {
 			FloatBuffer buffer = mesh.getVerticesBuffer(true);
 			for(int i = 0; i < mesh.getNumVertices(); i++) {
-				//noinspection RedundantCast
-				((Buffer)buffer).position(i * mesh.getVertexSize() / 4
-						+ mesh.getVertexAttribute(VertexAttributes.Usage.ColorPacked).offset / 4);
+				// noinspection RedundantCast
+				((Buffer)buffer)
+						.position(i * mesh.getVertexSize() / 4
+								+ mesh.getVertexAttribute(VertexAttributes.Usage.ColorPacked).offset
+										/ 4);
 
 				buffer.put(Color.RED.toFloatBits());
 			}
 		}
 
-		Model sphere = builder.createSphere(1.35f,
+		Model sphere = builder.createSphere(
+				1.35f,
 				1.35f,
 				1.35f,
 				10,
@@ -648,15 +672,18 @@ public class CSGMeshWithGDXMeshTest {
 		for(Mesh mesh : sphere.meshes) {
 			FloatBuffer buffer = mesh.getVerticesBuffer(true);
 			for(int i = 0; i < mesh.getNumVertices(); i++) {
-				//noinspection RedundantCast
-				((Buffer)buffer).position(i * mesh.getVertexSize() / 4
-						+ mesh.getVertexAttribute(VertexAttributes.Usage.ColorPacked).offset / 4);
+				// noinspection RedundantCast
+				((Buffer)buffer)
+						.position(i * mesh.getVertexSize() / 4
+								+ mesh.getVertexAttribute(VertexAttributes.Usage.ColorPacked).offset
+										/ 4);
 
 				buffer.put(Color.BLUE.toFloatBits());
 			}
 		}
 
-		Model cylinder = builder.createCylinder(0.6f,
+		Model cylinder = builder.createCylinder(
+				0.6f,
 				2f,
 				0.6f,
 				10,
@@ -667,9 +694,11 @@ public class CSGMeshWithGDXMeshTest {
 		for(Mesh mesh : cylinder.meshes) {
 			FloatBuffer buffer = mesh.getVerticesBuffer(true);
 			for(int i = 0; i < mesh.getNumVertices(); i++) {
-				//noinspection RedundantCast
-				((Buffer)buffer).position(i * mesh.getVertexSize() / 4
-						+ mesh.getVertexAttribute(VertexAttributes.Usage.ColorPacked).offset / 4);
+				// noinspection RedundantCast
+				((Buffer)buffer)
+						.position(i * mesh.getVertexSize() / 4
+								+ mesh.getVertexAttribute(VertexAttributes.Usage.ColorPacked).offset
+										/ 4);
 
 				buffer.put(Color.GREEN.toFloatBits());
 			}
@@ -696,11 +725,8 @@ public class CSGMeshWithGDXMeshTest {
 		last = CSGUtil.subtraction(last, cylinder3);
 
 		box.meshes.set(0, last.toMesh());
-		box.meshParts.get(0).set("box",
-				box.meshes.get(0),
-				0,
-				box.meshes.get(0).getNumIndices(),
-				GL_TRIANGLES);
+		box.meshParts.get(0)
+				.set("box", box.meshes.get(0), 0, box.meshes.get(0).getNumIndices(), GL_TRIANGLES);
 		box.meshParts.get(0).update();
 
 		ModelViewer.start(box);
@@ -709,13 +735,15 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testWithTexturePrism() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 						| VertexAttributes.Usage.TextureCoordinates);
-		Model second = builder.createBox(1f,
+		Model second = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
@@ -723,8 +751,8 @@ public class CSGMeshWithGDXMeshTest {
 						| VertexAttributes.Usage.TextureCoordinates);
 		Mesh mesh = second.meshes.get(0);
 		mesh.transform(new Matrix4()
-						.setToRotation(new Vector3(0f, 1f, 0f), 0f)
-						.translate(0.25f, 0.25f, 0.25f));
+				.setToRotation(new Vector3(0f, 1f, 0f), 0f)
+				.translate(0.25f, 0.25f, 0.25f));
 
 		CSGUtil.subtraction(box, mesh);
 
@@ -736,14 +764,16 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testWithTextureSphere() {
 		ModelBuilder builder = new ModelBuilder();
-		Model box = builder.createBox(1f,
+		Model box = builder.createBox(
+				1f,
 				1f,
 				1f,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 						| VertexAttributes.Usage.TextureCoordinates);
 
-		Model sphere = builder.createSphere(1.25f,
+		Model sphere = builder.createSphere(
+				1.25f,
 				1.25f,
 				1.25f,
 				15,
@@ -755,7 +785,8 @@ public class CSGMeshWithGDXMeshTest {
 		sphereMesh.transform(
 				new Matrix4().setToRotation(new Vector3(0f, 1f, 0f), 0f).translate(0f, 0f, 0f));
 
-		Model bigger = builder.createSphere(1.4f,
+		Model bigger = builder.createSphere(
+				1.4f,
 				1.4f,
 				1.4f,
 				15,
@@ -775,14 +806,16 @@ public class CSGMeshWithGDXMeshTest {
 	@Test
 	public void testCylinder() {
 		ModelBuilder builder = new ModelBuilder();
-		Model cylinder = builder.createCylinder(1f,
+		Model cylinder = builder.createCylinder(
+				1f,
 				0.25f,
 				1f,
 				20,
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 						| VertexAttributes.Usage.TextureCoordinates);
-		Model sphere = builder.createSphere(1.25f,
+		Model sphere = builder.createSphere(
+				1.25f,
 				1.25f,
 				1.25f,
 				20,
@@ -790,7 +823,8 @@ public class CSGMeshWithGDXMeshTest {
 				new Material(),
 				VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 						| VertexAttributes.Usage.TextureCoordinates);
-		Model cylinder2 = builder.createBox(1f,
+		Model cylinder2 = builder.createBox(
+				1f,
 				0.25f,
 				1f,
 				new Material(),
@@ -799,8 +833,10 @@ public class CSGMeshWithGDXMeshTest {
 		Mesh sphereMesh = sphere.meshes.get(0);
 		sphereMesh.transform(
 				new Matrix4().setToRotation(new Vector3(0f, 1f, 0f), 0f).translate(0f, -0.55f, 0f));
-		cylinder2.meshes.get(0).transform(
-				new Matrix4().setToRotation(new Vector3(0f, 1f, 0f), 0f).translate(0f, 0.15f, 0f));
+		cylinder2.meshes.get(0)
+				.transform(new Matrix4()
+						.setToRotation(new Vector3(0f, 1f, 0f), 0f)
+						.translate(0f, 0.15f, 0f));
 		CSGUtil.subtraction(sphere, cylinder2.meshes.get(0));
 
 		CSGUtil.subtraction(cylinder, sphere.meshes.get(0));
@@ -827,7 +863,8 @@ public class CSGMeshWithGDXMeshTest {
 
 		builder.begin();
 
-		MeshPartBuilder vertCylBuilder = builder.part("vert_cyl",
+		MeshPartBuilder vertCylBuilder = builder.part(
+				"vert_cyl",
 				GL_TRIANGLES,
 				DEFAULT_ATTRIBUTES,
 				new Material());
@@ -842,11 +879,13 @@ public class CSGMeshWithGDXMeshTest {
 				false);
 
 		Model cylVert = builder.end();
-		cylVert.meshes.get(0).transform(new Matrix4().setToTranslation(-WATERFALL_WIDTH / 2f,
-				0f,
-				WATERFALL_WIDTH / 2f));
+		cylVert.meshes.get(0)
+				.transform(new Matrix4().setToTranslation(-WATERFALL_WIDTH / 2f,
+						0f,
+						WATERFALL_WIDTH / 2f));
 		builder.begin();
-		MeshPartBuilder horizCylBuilder = builder.part("horiz_cyl",
+		MeshPartBuilder horizCylBuilder = builder.part(
+				"horiz_cyl",
 				GL_TRIANGLES,
 				DEFAULT_ATTRIBUTES,
 				new Material());
@@ -862,9 +901,10 @@ public class CSGMeshWithGDXMeshTest {
 
 		Model cylHoriz = builder.end();
 
-		cylHoriz.meshes.get(0).transform(new Matrix4().setToTranslation(-WATERFALL_WIDTH / 2f,
-				0f,
-				WATERFALL_WIDTH / 2f));
+		cylHoriz.meshes.get(0)
+				.transform(new Matrix4().setToTranslation(-WATERFALL_WIDTH / 2f,
+						0f,
+						WATERFALL_WIDTH / 2f));
 		cylHoriz.meshes.get(0).transform(new Matrix4().setToRotation(0f, 0f, 1f, 90f));
 
 		CSGUtil.union(cylVert, cylHoriz, new CSGConfiguration() {
