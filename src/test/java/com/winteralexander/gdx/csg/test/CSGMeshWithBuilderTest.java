@@ -261,10 +261,8 @@ public class CSGMeshWithBuilderTest {
 		MeshBuilderUtil.createSixSidedBox(partBuilder, 1f, 1f, 1f);
 		int doorEndIdx = partBuilder.getNumVertices();
 
-		MeshBuilderUtil.dynamicUVTransform(partBuilder,
-				doorStartIdx,
-				doorEndIdx,
-				(position, normal, uv) -> {
+		MeshBuilderUtil
+				.dynamicUVTransform(partBuilder, doorStartIdx, doorEndIdx, (position, normal, uv) -> {
 					if(normal.z == -1f)
 						return;
 					uv.x = 0f;
@@ -283,10 +281,8 @@ public class CSGMeshWithBuilderTest {
 				WINDOW_HEIGHT,
 				WINDOW_WIDTH / 2f);
 		int windowEndIdx = partBuilder.getNumVertices();
-		MeshBuilderUtil.dynamicUVTransform(partBuilder,
-				windowStartIdx,
-				windowEndIdx,
-				(position, normal, uv) -> {
+		MeshBuilderUtil
+				.dynamicUVTransform(partBuilder, windowStartIdx, windowEndIdx, (position, normal, uv) -> {
 					if(normal.z == -1f)
 						return;
 					uv.x = 0f;
@@ -303,10 +299,8 @@ public class CSGMeshWithBuilderTest {
 				WINDOW_HEIGHT,
 				WINDOW_WIDTH / 2f);
 		int window2EndIdx = partBuilder.getNumVertices();
-		MeshBuilderUtil.dynamicUVTransform(partBuilder,
-				window2StartIdx,
-				window2EndIdx,
-				(position, normal, uv) -> {
+		MeshBuilderUtil
+				.dynamicUVTransform(partBuilder, window2StartIdx, window2EndIdx, (position, normal, uv) -> {
 					if(normal.z == -1f)
 						return;
 					uv.x = 0f;
